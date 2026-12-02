@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // The home page is the first site's listing: answered by Vercel's network, no function.
+  async redirects() {
+    return [{ source: "/", destination: "/hdhub4u", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {

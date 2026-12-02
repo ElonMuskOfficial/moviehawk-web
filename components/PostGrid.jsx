@@ -3,6 +3,9 @@ import { postHref } from "@/lib/sites";
 
 export const GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6";
 
+// The posters of the first screen load at once: a row on a wide screen, three on a phone.
+const EAGER = 6;
+
 /** @param {{ posts: import("@/lib/api").PostCard[] }} props */
 export function PostGrid({ posts }) {
   return (
@@ -10,7 +13,7 @@ export function PostGrid({ posts }) {
       {posts.map((post, index) => (
         <li key={`${index}:${post.name}`}>
           <a href={postHref(post.name)} className="group flex flex-col gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-            <Poster url={post.posterUrl} className="transition group-hover:ring-2 group-hover:ring-primary" />
+            <Poster url={post.posterUrl} eager={index < EAGER} className="transition group-hover:ring-2 group-hover:ring-primary" />
             <span className="break-words text-sm leading-snug">{post.title}</span>
           </a>
         </li>
@@ -35,6 +38,6 @@ export function Poster({ url, className = "", eager = false }) {
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- see above
-    <img src={url} alt="" loading={eager ? "eager" : "lazy"} referrerPolicy="no-referrer" className={`${box} object-cover`} />
+    <img src={url} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} referrerPolicy="no-referrer" className={`${box} object-cover`} />
   );
 }
