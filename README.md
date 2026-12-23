@@ -70,7 +70,8 @@ page: "Opening Streamtape…" while the browser goes there, with the link in cas
   least 36 px high; row actions share the row's width on a phone.
 - **Icons go with text**, from lucide, `aria-hidden`.
 - **Posters are plain `<img>`**, not `next/image`: they come from many hosts, and Vercel's image
-  optimization would count each one.
+  optimization would count each one. The grid asks tmdb for its 342px size, whatever size the site
+  links; a post's page shows the poster as the site gives it.
 - **Links are plain `<a>`**, not `next/link`: every click loads its page from the server, as a
   browser does; nothing is prefetched.
 - **Downloads**: a `direct` one has *Download*, *Copy link* and *Open in VLC* (most files are MKV

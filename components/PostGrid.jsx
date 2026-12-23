@@ -13,13 +13,22 @@ export function PostGrid({ posts }) {
       {posts.map((post, index) => (
         <li key={`${index}:${post.name}`}>
           <a href={postHref(post.name)} className="group flex flex-col gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-            <Poster url={post.posterUrl} eager={index < EAGER} className="transition group-hover:ring-2 group-hover:ring-primary" />
+            <Poster url={gridPoster(post.posterUrl)} eager={index < EAGER} className="transition group-hover:ring-2 group-hover:ring-primary" />
             <span className="break-words text-sm leading-snug">{post.title}</span>
           </a>
         </li>
       ))}
     </ul>
   );
+}
+
+/**
+ * A poster's URL for the grid: tmdb's at 342px wide, where some sites give 500px or the original,
+ * for a poster shown about 200px wide. Another host's is as the site gives it.
+ * @param {string | null} url
+ */
+function gridPoster(url) {
+  return url?.replace(/^(https:\/\/image\.tmdb\.org\/t\/p\/)[^/]+\//, "$1w342/") ?? null;
 }
 
 /**
