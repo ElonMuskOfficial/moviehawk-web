@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ApiError } from "@/components/ApiError";
 import { CopyButton } from "@/components/CopyButton";
 import { EmptyState } from "@/components/EmptyState";
+import { ExternalLinkTip } from "@/components/ExternalLinkTip";
 import { ExternalRedirect } from "@/components/ExternalRedirect";
 import { LinkSection, TEXT_LINK } from "@/components/LinkLine";
 import { SourceLink } from "@/components/SourceLink";
@@ -61,6 +62,7 @@ function FileList({ page }) {
           ))}
           <SourceLink label={hostLabel(page.host)} url={page.url} />
         </p>
+        {groups.length > 0 && <ExternalLinkTip />}
       </header>
       {groups.length ? (
         // On a page of files the hosts differ, so a link alone shows its own beside it.
@@ -124,6 +126,7 @@ function Downloads({ file }) {
           <SourceLink label={hostLabel(file.host)} url={file.url} />
         </p>
         <p className="text-sm text-muted-foreground">Links expire within hours: come back here for fresh ones.</p>
+        {pages.length > 0 && <ExternalLinkTip />}
       </header>
 
       {file.downloads.length ? (
