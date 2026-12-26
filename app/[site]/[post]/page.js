@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { ApiError } from "@/components/ApiError";
 import { EmptyState } from "@/components/EmptyState";
+import { ExternalLinkTip } from "@/components/ExternalLinkTip";
 import { FourKHDHubLinks } from "@/components/FourKHDHubLinks";
 import { LinkSection } from "@/components/LinkLine";
 import { Poster } from "@/components/PostGrid";
@@ -49,6 +50,7 @@ export default async function PostPage({ params }) {
 
       {data.sections.length ? (
         <div className="mt-8 flex min-w-0 max-w-3xl flex-col gap-8 lg:col-start-2 lg:row-start-3 lg:mt-10">
+          <ExternalLinkTip />
           {/* Each site's links as its own page lays them out: 4KHDHub's files in its tabs and its
               seasons' groups; HDHub4u's lines of buttons under its headings. A post can link one URL
               twice (4KHDHub's MobLand: one file under its 2160p and its 1080p episode 6): both are

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ExternalLinkTip } from "@/components/ExternalLinkTip";
 import { TEXT_LINK } from "@/components/LinkLine";
 
 /**
@@ -25,6 +26,7 @@ export function ExternalRedirect({ url, label }) {
           Open {label} ↗
         </a>
       </p>
+      <ExternalLinkTip />
     </section>
   );
 }
